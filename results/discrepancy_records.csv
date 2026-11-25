@@ -1,0 +1,4 @@
+customer_id,subscription_id,issue,event_id,source_rows,effective_date,ingested_on,before_mrr,after_mrr,signed_mrr_impact
+B,sub-b,BACKDATED_DOWNGRADE,ev-b-backdated,row-13,2025-02-01,2025-03-06,200.00,120.00,-80.00
+C,sub-c,LATE_CANCELLATION,ev-c-late-cancel,row-12,2025-02-28,2025-03-04,80.00,0,-80.00
+E,sub-e,DUPLICATE_BILLING_ROW,ev-e-start,"row-09, row-10",2025-02-10,2025-02-10,180.00,90.00,-90.00

@@ -1,0 +1,16 @@
+export_row_id,event_id,subscription_id,billing_customer_id,effective_date,event_seq,ingested_on,status,recurring_amount_usd,term_months
+row-01,ev-a-start,sub-a,bill-a,2024-12-01,1,2024-12-01,ACTIVE,100,1
+row-02,ev-b-start,sub-b,bill-b,2024-12-01,1,2024-12-01,ACTIVE,2400,12
+row-03,ev-c-start,sub-c,bill-c,2024-12-01,1,2024-12-01,ACTIVE,80,1
+row-04,ev-d-start,sub-d,bill-d,2024-12-01,1,2024-12-01,ACTIVE,60,1
+row-05,ev-f-start,sub-f,bill-f,2024-12-01,1,2024-12-01,ACTIVE,100,1
+row-06,ev-f-add,add-f,bill-f,2024-12-01,1,2024-12-01,ACTIVE,25,1
+row-07,ev-a-upgrade,sub-a,bill-a,2025-01-12,1,2025-01-12,ACTIVE,150,1
+row-08,ev-d-cancel,sub-d,bill-d,2025-01-15,1,2025-01-15,CANCELED,0,1
+row-09,ev-e-start,sub-e,bill-e,2025-02-10,1,2025-02-10,ACTIVE,90,1
+row-10,ev-e-start,sub-e,bill-e,2025-02-10,1,2025-02-10,ACTIVE,90,1
+row-11,ev-f-drop,add-f,bill-f,2025-02-15,1,2025-02-15,CANCELED,0,1
+row-12,ev-c-late-cancel,sub-c,bill-c,2025-02-28,1,2025-03-04,CANCELED,0,1
+row-13,ev-b-backdated,sub-b,bill-b,2025-02-01,1,2025-03-06,ACTIVE,1440,12
+row-14,ev-d-reactivate,sub-d,bill-d,2025-03-12,1,2025-03-12,ACTIVE,60,1
+row-15,ev-a-future,sub-a,bill-a,2025-04-01,1,2025-03-25,ACTIVE,175,1

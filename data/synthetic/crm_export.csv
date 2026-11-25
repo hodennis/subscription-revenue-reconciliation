@@ -1,0 +1,7 @@
+customer_id,billing_customer_id,report_month_end,report_cutoff,reported_mrr_usd
+A,bill-a,2025-02-28,2025-03-02,150
+B,bill-b,2025-02-28,2025-03-02,200
+C,bill-c,2025-02-28,2025-03-02,80
+D,bill-d,2025-02-28,2025-03-02,0
+E,bill-e,2025-02-28,2025-03-02,180
+F,bill-f,2025-02-28,2025-03-02,100

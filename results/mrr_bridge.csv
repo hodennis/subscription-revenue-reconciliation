@@ -1,0 +1,4 @@
+month_end,opening_mrr,new_mrr,expansion_mrr,contraction_mrr,churn_mrr,reactivation_mrr,closing_mrr,nrr,bridge_residual
+2025-01-31,565.00,0,50.00,0,-60.00,0,555.00,0.982301,0.00
+2025-02-28,555.00,90.00,0,-105.00,-80.00,0,460.00,0.666667,0.00
+2025-03-31,460.00,0,0,0,0,60.00,520.00,1.000000,0.00

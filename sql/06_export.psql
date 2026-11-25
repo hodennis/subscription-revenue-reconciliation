@@ -1,0 +1,4 @@
+\copy (SELECT * FROM analytics.customer_month ORDER BY month_end, customer_id) TO 'results/customer_month.csv' WITH (FORMAT csv, HEADER true)
+\copy (SELECT * FROM analytics.mrr_bridge ORDER BY month_end) TO 'results/mrr_bridge.csv' WITH (FORMAT csv, HEADER true)
+\copy (SELECT * FROM analytics.customer_reconciliation ORDER BY customer_id) TO 'results/customer_reconciliation.csv' WITH (FORMAT csv, HEADER true)
+\copy (SELECT * FROM analytics.discrepancy_records ORDER BY customer_id, event_id) TO 'results/discrepancy_records.csv' WITH (FORMAT csv, HEADER true)

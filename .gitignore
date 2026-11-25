@@ -1,0 +1,13 @@
+.DS_Store
+.env
+.venv/
+profiles.yml
+target/
+dbt_packages/
+logs/
+data/generated/
+results/challenge/*
+!results/challenge/audit_score.csv
+results/scale/audit_run.txt
+results/scale/discrepancy_records_v1.csv
+__pycache__/

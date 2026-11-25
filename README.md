@@ -1,0 +1,30 @@
+# Subscription Revenue & Retention Reconciliation
+
+[Write two sentences in your own words. Who needed a trustworthy close, and what decision did the discrepancy affect? State that the case is synthetic.]
+
+The evaluation commits record successive runs of the supplied walkthrough rules and generator, with both rule sets available from the start.
+
+<!-- BEGIN AUDIT RESULTS -->
+<!-- END AUDIT RESULTS -->
+
+![CRM-to-billing reconciliation waterfall for the disputed close](docs/figures/reconciliation-waterfall.png)
+
+## Residual investigation with walkthrough rules
+
+[Choose a source row or account. Record the residual you investigated and the billing evidence you examined. Explain why v1 scored differently by cases and dollars, and what the supplied v2 annual rule did for that account. Call these walkthrough rules and link the two execution commits.]
+
+[Use the limits scorecard and same-seed comparison to explain which cases drive the dollar-recall change. Report case recall alongside dollar recall. Identify the five annual-sized overrides as the main source of added dollar exposure, and describe the missing credit evidence. These overrides deliberately match the rule's amount pattern. Its CI diff records reproducibility of the constructed collision. Generalization remains unmeasured. Name the additional records you would request.]
+
+[Audit memo](docs/scale-audit.md) · [Detection scorecard](results/scale/audit_score.csv) · [Limits and confounders](results/challenge/audit_score.csv) · [Operating MRR bridge](docs/figures/mrr-waterfall.png) · [Retention trend](docs/figures/retention-trend.png)
+
+## Reproduce the published case
+
+1. Set up the local PostgreSQL 16 server and Python 3.12 environment from the build guide.
+2. Run `make init`, `make build`, and `source config/published-run.env`.
+3. Run `make scale CUSTOMERS="$PUBLISHED_CUSTOMERS" SEED="$PUBLISHED_SEED"`, then `make check-controls` and `make score`.
+4. Run the limits scenario in Section 10H and save its scorecard, then restore the published seed. Run `make figures PYTHON=python` with the plotting dependencies installed. Run `python scripts/readme_metrics.py --write` to populate both sets of tables.
+5. Run the dbt comparisons after a v2 build. See the memo for the walkthrough evaluation commits and Section 10H of the guide for the limits scenario. Its compact scorecard is committed separately. Add the Actions badge after the hosted workflow passes.
+
+## Scope
+
+This synthetic case covers contracted recurring revenue in one currency, three published months, and one disputed close. The answer key scores the supplied walkthrough rules on generated inputs. The adversarial limits scenario records missing cause evidence and constructed amount collisions. Generalization and production detection accuracy remain unmeasured. The PostgreSQL-to-dbt comparison checks implementation consistency.
