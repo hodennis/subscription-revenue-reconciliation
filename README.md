@@ -4,6 +4,27 @@
 
 The evaluation commits record successive runs of the supplied walkthrough rules and generator, with both rule sets available from the start.
 
+A synthetic case study investigating a subscription company's disputed
+February 2025 monthly recurring revenue report.
+
+The six-customer PostgreSQL fixture reconciles $710 in reported CRM MRR
+to $620 after deduplication, then to $460 after incorporating a late
+cancellation and a backdated downgrade.
+
+## Current evidence
+
+- [Reconciliation memo](docs/reconciliation-memo.md)
+- [Customer-level reconciliation](results/customer_reconciliation.csv)
+- [Record-level discrepancy evidence](results/discrepancy_records.csv)
+- [Monthly MRR bridge](results/mrr_bridge.csv)
+- [Customer-month balances](results/customer_month.csv)
+
+## Project status
+
+The current exhibits cover the six-customer PostgreSQL fixture.
+The larger generated audit, dbt implementation, evaluation scorecards,
+and charts will be added as the build progresses.
+
 <!-- BEGIN AUDIT RESULTS -->
 <!-- END AUDIT RESULTS -->
 
