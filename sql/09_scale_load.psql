@@ -1,0 +1,8 @@
+BEGIN;
+TRUNCATE raw.billing_export, raw.crm_export;
+\copy raw.billing_export FROM 'data/generated/billing_export.csv' WITH (FORMAT csv, HEADER true)
+\copy raw.crm_export FROM 'data/generated/crm_export.csv' WITH (FORMAT csv, HEADER true)
+COMMIT;
+
+ANALYZE raw.billing_export;
+ANALYZE raw.crm_export;

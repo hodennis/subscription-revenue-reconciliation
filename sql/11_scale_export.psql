@@ -1,0 +1,6 @@
+\copy (SELECT * FROM analytics.mrr_bridge ORDER BY month_end) TO 'results/scale/mrr_bridge.csv' WITH (FORMAT csv, HEADER true)
+\copy (SELECT * FROM analytics.retention_metrics ORDER BY month_end) TO 'results/scale/retention_metrics.csv' WITH (FORMAT csv, HEADER true)
+\copy (SELECT * FROM analytics.audit_summary ORDER BY report_month_end) TO 'results/scale/audit_summary.csv' WITH (FORMAT csv, HEADER true)
+\copy (SELECT * FROM analytics.audit_issues ORDER BY gross_impact DESC, issue) TO 'results/scale/audit_issues.csv' WITH (FORMAT csv, HEADER true)
+\copy (SELECT * FROM analytics.discrepancy_records ORDER BY customer_id, subscription_id, issue, event_id) TO 'results/scale/discrepancy_records.csv' WITH (FORMAT csv, HEADER true)
+\copy (SELECT * FROM analytics.audit_account WHERE original_unexplained <> 0 OR restatement_unexplained <> 0 ORDER BY customer_id) TO 'results/scale/unexplained_accounts.csv' WITH (FORMAT csv, HEADER true)

@@ -1,0 +1,1 @@
+\copy (SELECT * FROM analytics.discrepancy_records ORDER BY customer_id, subscription_id, issue, event_id) TO 'results/scale/discrepancy_records_v1.csv' WITH (FORMAT csv, HEADER true)
