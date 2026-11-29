@@ -1,0 +1,10 @@
+name: subscription_recon_dbt
+version: '1.0.0'
+config-version: 2
+profile: subscription_recon_dbt
+model-paths: ['models']
+test-paths: ['tests']
+
+models:
+  subscription_recon_dbt:
+    +materialized: view

@@ -1,0 +1,2 @@
+report_month_end,report_cutoff,corrected_cutoff,customers,published_mrr,clean_original_mrr,corrected_mrr,original_explained,restatement_explained,original_unexplained_net,original_unexplained_gross,original_unexplained_accounts,restatement_unexplained_net,restatement_unexplained_gross
+2025-02-28,2025-03-02,2025-04-05,5000,877192.00,782816.00,752056.00,-94151.00,-30760.00,-225.00,985.00,60,0.00,0.00

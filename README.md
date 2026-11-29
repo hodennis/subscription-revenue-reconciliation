@@ -26,6 +26,33 @@ The larger generated audit, dbt implementation, evaluation scorecards,
 and charts will be added as the build progresses.
 
 <!-- BEGIN AUDIT RESULTS -->
+**Limits and confounders**
+
+v1 checks duplicate billing deliveries and late subscription changes. v2 adds annual normalization candidates.
+
+These constructed cases expose missing cause evidence and known amount collisions. The annual-sized overrides dominate the added dollar exposure and deliberately match the v2 amount rule. Generalization remains unmeasured.
+
+| Walkthrough rules | Exact cases | False positives | Precision | Case recall | Dollar-weighted recall |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| v1 | 588 / 699 | 0 | 100.00% | 84.12% | 43.39% |
+| v2 | 620 / 699 | 5 | 99.20% | 88.70% | 80.10% |
+
+**Published reconciliation**
+
+| Reported close | Value |
+| --- | ---: |
+| Customers | 5,000 |
+| Published CRM MRR | $877,192 |
+| Clean original billing MRR (2025-03-02) | $782,816 |
+| Corrected billing MRR (2025-04-05) | $752,056 |
+| Unexplained original close, net | −$225 |
+| Unexplained original close, gross | $985 |
+| Accounts with unexplained original-close differences | 60 |
+
+| Audit rules | Exact cases | Precision | Case recall | Matched dollars | Dollar-weighted recall |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| v1 | 562 / 652 | 100.00% | 86.20% | $63,201 / $125,896 | 50.20% |
+| v2 | 592 / 652 | 100.00% | 90.80% | $124,911 / $125,896 | 99.22% |
 <!-- END AUDIT RESULTS -->
 
 ![CRM-to-billing reconciliation waterfall for the disputed close](docs/figures/reconciliation-waterfall.png)

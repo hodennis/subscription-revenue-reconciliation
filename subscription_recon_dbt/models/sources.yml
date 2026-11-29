@@ -1,0 +1,15 @@
+version: 2
+sources:
+  - name: training_exports
+    schema: raw
+    tables:
+      - name: billing_export
+        columns:
+          - name: export_row_id
+            data_tests: [not_null, unique]
+      - name: crm_export
+        columns:
+          - name: customer_id
+            data_tests: [not_null, unique]
+          - name: billing_customer_id
+            data_tests: [not_null, unique]

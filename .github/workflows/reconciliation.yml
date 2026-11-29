@@ -1,0 +1,89 @@
+name: Subscription reconciliation
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    env:
+      RECON_DB_HOST: 127.0.0.1
+      RECON_DB_PORT: '5432'
+      RECON_DB_USER: postgres
+      PGPASSWORD: ephemeral_ci_demo_only
+      DBT_ENV_SECRET_RECON_DB_PASSWORD: ephemeral_ci_demo_only
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: ephemeral_ci_demo_only
+        ports:
+          - 127.0.0.1:5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Ensure psql and createdb are available
+        run: |
+          if ! command -v psql >/dev/null || ! command -v createdb >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y postgresql-client
+          fi
+      - name: Verify the fixture and prepare dbt
+        run: |
+          make verify-files
+          python -m unittest discover -s tests -v
+          make init
+          make build
+          python -m pip install -r requirements-dbt.txt -r requirements-figures.txt
+          mkdir -p "$RUNNER_TEMP/recon-dbt"
+          cp subscription_recon_dbt/profiles.example.yml "$RUNNER_TEMP/recon-dbt/profiles.yml"
+          dbt build --project-dir subscription_recon_dbt --profiles-dir "$RUNNER_TEMP/recon-dbt"
+          psql -X -v ON_ERROR_STOP=1 -h "$RECON_DB_HOST" -p "$RECON_DB_PORT" \
+            -U "$RECON_DB_USER" -d subscription_recon -f sql/07_compare_dbt.sql
+      - name: Reproduce the committed audit and build its dbt models
+        run: |
+          source config/published-run.env
+          make scale CUSTOMERS="$PUBLISHED_CUSTOMERS" SEED="$PUBLISHED_SEED"
+          make check-controls
+          make score
+          make figures
+          test -s docs/figures/reconciliation-waterfall.png
+          test -s docs/figures/mrr-waterfall.png
+          test -s docs/figures/retention-trend.png
+          for file in audit_summary.csv audit_issues.csv mrr_bridge.csv retention_metrics.csv audit_score.csv; do
+            git ls-files --error-unmatch "results/scale/$file" >/dev/null
+          done
+          git diff --exit-code HEAD -- results/scale/
+          python scripts/readme_metrics.py --check
+
+          RECON_DBT_DATABASE=subscription_recon_scale \
+            dbt build --project-dir subscription_recon_dbt --profiles-dir "$RUNNER_TEMP/recon-dbt" \
+            --exclude tag:fixture_only
+          psql -X -v ON_ERROR_STOP=1 -h "$RECON_DB_HOST" -p "$RECON_DB_PORT" \
+            -U "$RECON_DB_USER" -d subscription_recon_scale -f sql/12_compare_scale_dbt.sql
+      - name: Check structural invariants on a second seed
+        run: |
+          source config/published-run.env
+          make scale CUSTOMERS="$PUBLISHED_CUSTOMERS" SEED="$((PUBLISHED_SEED + 1))"
+          make check-controls
+      - name: Reproduce the limits and confounders regression record
+        run: |
+          make scale CUSTOMERS=5000 SEED=20261207 LIMITS=1 RULES=v2
+          make check-controls
+          make score
+          mkdir -p results/challenge
+          cp results/scale/audit_score.csv results/challenge/audit_score.csv
+          git ls-files --error-unmatch results/challenge/audit_score.csv >/dev/null
+          git diff --exit-code HEAD -- results/challenge/audit_score.csv

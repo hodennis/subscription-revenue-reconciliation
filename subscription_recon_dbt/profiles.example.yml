@@ -1,0 +1,12 @@
+subscription_recon_dbt:
+  target: dev
+  outputs:
+    dev:
+      type: postgres
+      host: "{{ env_var('RECON_DB_HOST', '127.0.0.1') }}"
+      port: "{{ env_var('RECON_DB_PORT', '5432') | int }}"
+      user: "{{ env_var('RECON_DB_USER') }}"
+      password: "{{ env_var('DBT_ENV_SECRET_RECON_DB_PASSWORD', '') }}"
+      dbname: "{{ env_var('RECON_DBT_DATABASE', 'subscription_recon') }}"
+      schema: dbt_recon
+      threads: 2
